@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Главная страница</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f6fb;
+            color: #1f2937;
+        }
+        .hero {
+            background: linear-gradient(135deg, #1d4ed8, #7c3aed);
+            color: white;
+            padding: 46px 32px;
+        }
+        .hero h1 {
+            margin: 0 0 10px;
+            font-size: 34px;
+        }
+        .hero p {
+            max-width: 900px;
+            line-height: 1.6;
+            opacity: 0.96;
+        }
+        .container {
+            max-width: 1180px;
+            margin: 32px auto 48px;
+            padding: 0 20px;
+        }
+        .section-title {
+            margin: 36px 0 18px;
+            font-size: 28px;
+            color: #111827;
+        }
+        .subtitle {
+            color: #4b5563;
+            margin-top: -8px;
+            margin-bottom: 24px;
+        }
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        }
+        .card h2 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 22px;
+        }
+        .card p {
+            color: #4b5563;
+            line-height: 1.6;
+            min-height: 72px;
+        }
+        .badge {
+            display: inline-block;
+            margin-bottom: 12px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: #eff6ff;
+            color: #1d4ed8;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .card a {
+            display: inline-block;
+            margin-top: 10px;
+            text-decoration: none;
+            color: white;
+            background: #1d4ed8;
+            padding: 10px 14px;
+            border-radius: 10px;
+        }
+        .card a.secondary {
+            background: #7c3aed;
+        }
+        .card a:hover {
+            opacity: 0.92;
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>Два графических интерфейса в одном Django-проекте</h1>
+        <p>
+            Сайт объединяет две базы данных PostgreSQL: лабораторную работу по успеваемости студентов и отдельный интерфейс
+            для индивидуального задания по клиентам и тарифам. Для обеих частей доступны просмотр данных, аналитика и отдельная навигация.
+        </p>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title">Лабораторная работа 3: «Успеваемость студентов»</h2>
+        <p class="subtitle">Первая база данных с курсами, студентами, журналом и OLAP-отчётами.</p>
+
+        <div class="menu">
+            <div class="card">
+                <div class="badge">Основные таблицы</div>
+                <h2>Курсы</h2>
+                <p>Просмотр списка дисциплин с кратким описанием и количеством зачётных единиц.</p>
+                <a href="/courses/">Открыть</a>
+            </div>
+
+            <div class="card">
+                <div class="badge">Основные таблицы</div>
+                <h2>Студенты</h2>
+                <p>Карточки студентов с датами рождения, зачисления и контактной информацией.</p>
+                <a href="/students/">Открыть</a>
+            </div>
+
+            <div class="card">
+                <div class="badge">Фактовая таблица</div>
+                <h2>Электронный журнал</h2>
+                <p>Связь студентов и курсов с оценками — основа для аналитических отчётов.</p>
+                <a href="/enrollments/">Открыть</a>
+            </div>
+
+            <div class="card">
+                <div class="badge">Аналитика</div>
+                <h2>OLAP-отчёты</h2>
+                <p>Roll-up, срезы и OLAP-представление данных по успеваемости.</p>
+                <a href="/olap/">Открыть</a>
+            </div>
+        </div>
+
+        <h2 class="section-title">Индивидуальное задание: база «clients»</h2>
+        <p class="subtitle">Вторая база данных с клиентами, тарифами, контактными лицами, представлениями и сложными запросами.</p>
+
+        <div class="menu">
+            <div class="card">
+                <div class="badge">Новый раздел</div>
+                <h2>Панель индивидуального задания</h2>
+                <p>Главная страница второго интерфейса со ссылками на таблицы, представления, OLAP и сложные запросы.</p>
+                <a class="secondary" href="/individual/">Перейти</a>
+            </div>
+
+            <div class="card">
+                <div class="badge">Новый раздел</div>
+                <h2>Представления</h2>
+                <p>Готовое SQL-представление из дампа и два дополнительных представления, создаваемых в проекте.</p>
+                <a class="secondary" href="/individual/views/">Открыть</a>
+            </div>
+
+            <div class="card">
+                <div class="badge">Новый раздел</div>
+                <h2>OLAP: CUBE, ROLL-UP, срезы</h2>
+                <p>Аналитические отчёты по клиентской базе с использованием операторов CUBE и ROLLUP.</p>
+                <a class="secondary" href="/individual/analytics/">Открыть</a>
+            </div>
+
+            <div class="card">
+                <div class="badge">Новый раздел</div>
+                <h2>Сложные SQL-запросы</h2>
+                <p>Подзапросы, оконные функции, HAVING, STRING_AGG и расширенные агрегаты.</p>
+                <a class="secondary" href="/individual/queries/">Открыть</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

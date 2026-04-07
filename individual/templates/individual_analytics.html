@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>OLAP-анализ клиентской базы</title>
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; background: #f5f7fb; color: #222; }
+        .navbar { background: #0f172a; padding: 14px 28px; display: flex; gap: 14px; flex-wrap: wrap; }
+        .navbar a { color: white; text-decoration: none; font-weight: bold; padding: 8px 12px; border-radius: 8px; }
+        .navbar a:hover, .navbar a.active { background: rgba(255,255,255,0.16); }
+        .container { max-width: 920px; margin: 40px auto; padding: 0 20px; }
+        .card { background: white; border-radius: 14px; box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08); padding: 28px; }
+        h1 { margin-top: 0; margin-bottom: 10px; color: #1d2a57; }
+        .subtitle { color: #555; margin-bottom: 25px; line-height: 1.6; }
+        label { display: block; margin-top: 16px; margin-bottom: 8px; font-weight: bold; }
+        select { width: 100%; padding: 10px 12px; border: 1px solid #cfd6e4; border-radius: 8px; font-size: 15px; background: #fff; }
+        .hidden { display: none; }
+        .buttons { margin-top: 24px; }
+        button { background: #2563eb; color: white; border: none; border-radius: 8px; padding: 11px 18px; cursor: pointer; font-size: 15px; }
+        button:hover { background: #1d4ed8; }
+        .info-box, .error { margin-top: 24px; padding: 14px 16px; border-radius: 8px; }
+        .info-box { background: #eef4ff; border-left: 4px solid #2563eb; color: #334; }
+        .error { background: #fff4f4; border-left: 4px solid #d9534f; color: #842029; }
+        ul { padding-left: 20px; }
+    </style>
+    <script>
+        function toggleFields() {
+            const view = document.getElementById("view").value;
+            const cityField = document.getElementById("cityField");
+            const rateField = document.getElementById("rateField");
+            cityField.classList.add("hidden");
+            rateField.classList.add("hidden");
+            if (view === "slice_city") {
+                cityField.classList.remove("hidden");
+            } else if (view === "slice_rate") {
+                rateField.classList.remove("hidden");
+            }
+        }
+        window.onload = toggleFields;
+    </script>
+</head>
+<body>
+    <div class="navbar">
+        <a href="/">Главная</a>
+        <a href="/individual/">Индивидуальное задание</a>
+        <a href="/individual/clients/">Компании</a>
+        <a href="/individual/views/">Представления</a>
+        <a href="/individual/analytics/" class="active">OLAP</a>
+        <a href="/individual/queries/">Сложные запросы</a>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h1>OLAP-анализ клиентской базы</h1>
+            <p class="subtitle">Выберите режим анализа для второй базы данных. Здесь добавлены реальные операторы PostgreSQL <b>ROLLUP</b> и <b>CUBE</b>, а также срезы по городу и тарифу.</p>
+
+            {% if error_message %}
+                <div class="error">Не удалось получить справочные значения из базы clients: {{ error_message }}</div>
+            {% endif %}
+
+            <form action="/individual/analytics/result/" method="get">
+                <label for="view">Тип OLAP-отчёта</label>
+                <select name="view" id="view" onchange="toggleFields()">
+                    {% for key, label in analytics_options %}
+                        <option value="{{ key }}">{{ label }}</option>
+                    {% endfor %}
+                </select>
+
+                <div id="cityField" class="hidden">
+                    <label for="city">Выберите город</label>
+                    <select name="city" id="city">
+                        {% for city in cities %}<option value="{{ city }}">{{ city }}</option>{% endfor %}
+                    </select>
+                </div>
+
+                <div id="rateField" class="hidden">
+                    <label for="rate">Выберите тариф</label>
+                    <select name="rate" id="rate">
+                        {% for rate in rates %}<option value="{{ rate }}">{{ rate }}</option>{% endfor %}
+                    </select>
+                </div>
+
+                <div class="buttons">
+                    <button type="submit">Показать результат</button>
+                </div>
+            </form>
+
+            <div class="info-box">
+                <b>Доступные режимы:</b>
+                <ul>
+                    <li><b>ROLL-UP по городам и тарифам</b> — детали + промежуточные и общие итоги.</li>
+                    <li><b>ROLL-UP по тарифам</b> — агрегирование клиентской базы по тарифным планам.</li>
+                    <li><b>CUBE</b> — полный OLAP-куб по измерениям «город» и «тариф».</li>
+                    <li><b>Срез</b> — детальная выборка по одному городу или по одному тарифу.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

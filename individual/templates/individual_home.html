@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Индивидуальное задание</title>
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; background: #f4f6fb; color: #1f2937; }
+        .topbar { background: linear-gradient(135deg, #7c3aed, #2563eb); color: white; padding: 20px 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .topbar h1 { margin: 0; font-size: 30px; }
+        .nav a { color: white; text-decoration: none; margin-left: 12px; padding: 8px 12px; border-radius: 8px; }
+        .nav a:hover, .nav a.active { background: rgba(255,255,255,0.18); }
+        .container { max-width: 1200px; margin: 32px auto 48px; padding: 0 20px; }
+        .intro, .stats, .card { background: white; border-radius: 16px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08); border: 1px solid #e5e7eb; }
+        .intro { padding: 24px; margin-bottom: 24px; }
+        .stats { padding: 20px 24px; margin-bottom: 24px; }
+        .stats-grid, .grid { display: grid; gap: 20px; }
+        .stats-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-top: 16px; }
+        .stat { background: #f8fafc; border-radius: 14px; padding: 18px; border: 1px solid #e5e7eb; }
+        .stat .label { color: #6b7280; font-size: 14px; }
+        .stat .value { font-size: 30px; font-weight: bold; margin-top: 8px; color: #1d4ed8; }
+        .grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+        .card { padding: 24px; }
+        .badge { display: inline-block; background: #ede9fe; color: #6d28d9; padding: 6px 10px; border-radius: 999px; font-size: 14px; margin-bottom: 14px; }
+        .card h2 { margin-top: 0; }
+        .card p { color: #4b5563; line-height: 1.6; min-height: 72px; }
+        .card a { display: inline-block; margin-top: 8px; text-decoration: none; background: #2563eb; color: white; padding: 10px 14px; border-radius: 10px; }
+        .error { padding: 16px 18px; background: #fff4f4; border-left: 4px solid #d9534f; border-radius: 10px; color: #842029; }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <h1>Индивидуальное задание: база «clients»</h1>
+        <div class="nav">
+            <a href="/">Главная</a>
+            <a href="/courses/">Лаб. 3</a>
+            <a href="/individual/" class="active">Индивидуальное задание</a>
+            <a href="/individual/analytics/">OLAP</a>
+            <a href="/individual/queries/">SQL-запросы</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="intro">
+            <h2>Что реализовано</h2>
+            <p>Во втором разделе проекта добавлен отдельный интерфейс для базы данных клиентов и тарифов. Здесь доступны обычные таблицы, несколько SQL-представлений, аналитика с использованием <b>ROLL-UP</b>, <b>CUBE</b> и <b>срезов</b>, а также страница со сложными SQL-запросами.</p>
+        </div>
+
+        <div class="stats">
+            <h2>Краткая статистика по базе</h2>
+            {% if error_message %}
+                <div class="error">Не удалось прочитать базу данных clients: {{ error_message }}</div>
+            {% else %}
+                <div class="stats-grid">
+                    {% for label, value in stats %}
+                        <div class="stat">
+                            <div class="label">{{ label }}</div>
+                            <div class="value">{{ value }}</div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <div class="badge">Основные таблицы</div>
+                <h2>Компании</h2>
+                <p>Просмотр клиентов, городов, тарифов и стоимости подключенного плана.</p>
+                <a href="/individual/clients/">Открыть</a>
+            </div>
+
+            <div class="card">
+                <div class="badge">Основные таблицы</div>
+                <h2>Тарифы</h2>
+                <p>Справочник тарифных планов с ценами из индивидуального задания.</p>
+                <a href="/individual/rates/">Открыть</a>
+            </div>
+
+            <div class="card">
+                <div class="badge">Основные таблицы</div>
+                <h2>Контактные лица</h2>
+                <p>Список ответственных лиц компаний и телефонных номеров.</p>
+                <a href="/individual/contacts/">Открыть</a>
+            </div>
+
+            <div class="card">
+                <div class="badge">Представления</div>
+                <h2>SQL-представления</h2>
+                <p>Готовое представление из дампа и два дополнительных представления, автоматически создаваемых приложением.</p>
+                <a href="/individual/views/">Открыть</a>
+            </div>
+
+            <div class="card">
+                <div class="badge">OLAP</div>
+                <h2>CUBE, ROLL-UP, срезы</h2>
+                <p>Многомерный анализ клиентской базы по городам и тарифам с экспортом в CSV.</p>
+                <a href="/individual/analytics/">Открыть</a>
+            </div>
+
+            <div class="card">
+                <div class="badge">Сложные SQL</div>
+                <h2>Подзапросы и оконные функции</h2>
+                <p>Набор усложнённых запросов: HAVING, DENSE_RANK, STRING_AGG и расчётные агрегаты.</p>
+                <a href="/individual/queries/">Открыть</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

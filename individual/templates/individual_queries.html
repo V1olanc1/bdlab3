@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Сложные SQL-запросы</title>
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; background: #f4f6fb; color: #1f2937; }
+        .topbar { background: #111827; color: white; padding: 18px 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .topbar h1 { margin: 0; font-size: 28px; }
+        .nav a { color: white; text-decoration: none; margin-left: 10px; padding: 8px 12px; border-radius: 8px; }
+        .nav a:hover, .nav a.active { background: rgba(255,255,255,0.18); }
+        .container { max-width: 1100px; margin: 32px auto; padding: 0 20px; }
+        .intro { background: white; border-radius: 16px; padding: 24px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08); border: 1px solid #e5e7eb; margin-bottom: 24px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+        .card { background: white; border-radius: 16px; padding: 22px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08); border: 1px solid #e5e7eb; }
+        .badge { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 6px 10px; border-radius: 999px; font-size: 14px; margin-bottom: 14px; }
+        .card h2 { margin-top: 0; font-size: 22px; }
+        .card p { color: #4b5563; line-height: 1.6; min-height: 92px; }
+        .card a { display: inline-block; margin-top: 10px; text-decoration: none; color: white; background: #2563eb; padding: 10px 14px; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <h1>Сложные SQL-запросы</h1>
+        <div class="nav">
+            <a href="/">Главная</a>
+            <a href="/individual/">Индивидуальное задание</a>
+            <a href="/individual/views/">Представления</a>
+            <a href="/individual/analytics/">OLAP</a>
+            <a href="/individual/queries/" class="active">SQL-запросы</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="intro">
+            <h2>Набор усложнённых запросов</h2>
+            <p>На этой странице собраны запросы для демонстрации более продвинутых возможностей PostgreSQL: <b>подзапросы</b>, <b>HAVING</b>, <b>STRING_AGG</b>, <b>оконные функции</b> и расширенная агрегация.</p>
+        </div>
+
+        <div class="grid">
+            {% for key, item in queries.items %}
+                <div class="card">
+                    <div class="badge">SQL</div>
+                    <h2>{{ item.title }}</h2>
+                    <p>{{ item.description }}</p>
+                    <a href="/individual/queries/result/?query={{ key }}">Выполнить запрос</a>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
