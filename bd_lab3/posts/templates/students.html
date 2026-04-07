@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Студенты</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #1f2937;
+        }
+        .topbar {
+            background: #0f766e;
+            color: white;
+            padding: 18px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .topbar h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 14px;
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+        .nav a:hover,
+        .nav a.active {
+            background: rgba(255,255,255,0.18);
+        }
+        .container {
+            max-width: 1100px;
+            margin: 32px auto;
+            padding: 0 20px;
+        }
+        .intro {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+            margin-bottom: 24px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+            border: 1px solid #e5e7eb;
+        }
+        .name {
+            font-size: 22px;
+            margin: 0 0 14px;
+        }
+        .meta {
+            margin: 8px 0;
+            color: #4b5563;
+            line-height: 1.5;
+        }
+        .label {
+            color: #0f766e;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <h1>Студенты</h1>
+        <div class="nav">
+            <a href="/">Главная</a>
+            <a href="/courses/">Курсы</a>
+            <a href="/students/" class="active">Студенты</a>
+            <a href="/enrollments/">Электронный журнал</a>
+            <a href="/olap/">OLAP</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="intro">
+            <h2>Список студентов</h2>
+            <p>На странице выводятся основные сведения о студентах: фамилия, имя, электронная почта, дата рождения и дата зачисления.</p>
+        </div>
+
+        <div class="grid">
+            {% for student in students %}
+                <div class="card">
+                    <h2 class="name">{{ student.last_name }} {{ student.first_name }}</h2>
+                    <p class="meta"><span class="label">Email:</span> {{ student.email }}</p>
+                    <p class="meta"><span class="label">Дата рождения:</span> {{ student.birth_date }}</p>
+                    <p class="meta"><span class="label">Дата зачисления:</span> {{ student.enrollment_date }}</p>
+                </div>
+            {% empty %}
+                <div class="card">
+                    <h2 class="name">Нет данных</h2>
+                    <p class="meta">Список студентов пуст.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

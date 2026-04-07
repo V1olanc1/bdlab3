@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f5f7fb;
+            color: #222;
+        }
+
+        .navbar {
+            background: #2f6fed;
+            padding: 14px 28px;
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+            padding: 28px;
+        }
+
+        h1 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: #1d2a57;
+        }
+
+        .actions {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 10px 14px;
+            border-radius: 8px;
+            color: white;
+            background: #2f6fed;
+            display: inline-block;
+        }
+
+        .btn.secondary {
+            background: #6c757d;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        th, td {
+            padding: 12px 14px;
+            border: 1px solid #d8deea;
+            text-align: left;
+        }
+
+        th {
+            background: #eef4ff;
+            color: #1d2a57;
+        }
+
+        tr:nth-child(even) td {
+            background: #fafcff;
+        }
+
+        .empty {
+            padding: 18px;
+            background: #fff4f4;
+            border-left: 4px solid #d9534f;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="/">Главная</a>
+        <a href="/courses/">Курсы</a>
+        <a href="/students/">Студенты</a>
+        <a href="/enrollments/">Электронный журнал</a>
+        <a href="/olap/">OLAP</a>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h1>{{ title }}</h1>
+
+            <div class="actions">
+                <a href="/olap/" class="btn secondary">Назад к выбору отчёта</a>
+                {% if export_query %}
+                    <a href="/olap/export/csv/?{{ export_query }}" class="btn">Экспорт в CSV</a>
+                {% endif %}
+            </div>
+
+            {% if rows %}
+                <table>
+                    <tr>
+                        {% for col in columns %}
+                            <th>{{ col }}</th>
+                        {% endfor %}
+                    </tr>
+                    {% for row in rows %}
+                        <tr>
+                            {% for val in row %}
+                                <td>{{ val }}</td>
+                            {% endfor %}
+                        </tr>
+                    {% endfor %}
+                </table>
+            {% else %}
+                <div class="empty">
+                    Записей не найдено.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
