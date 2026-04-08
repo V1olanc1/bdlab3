@@ -1,26 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="0519fc05-8c71-42a5-9160-33971a16f042" name="Changes" comment="общее задание + исправленное csv и фронтенд">
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/bd_lab3.iml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/bd_lab3/bd_lab3/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/bd_lab3/bd_lab3/urls.py" afterDir="false" />
+    <list default="true" id="c5d67162-ec27-4dc1-9717-8db68cde7440" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bd_lab3/bd_lab3/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bd_lab3/bd_lab3/asgi.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bd_lab3/bd_lab3/settings.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bd_lab3/bd_lab3/urls.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bd_lab3/bd_lab3/wsgi.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bd_lab3/manage.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bd_lab3/posts/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bd_lab3/posts/admin.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bd_lab3/posts/apps.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bd_lab3/posts/migrations/0001_initial.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bd_lab3/posts/migrations/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bd_lab3/posts/models.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bd_lab3/posts/templates/courses.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bd_lab3/posts/templates/enrollments.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bd_lab3/posts/templates/home.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bd_lab3/posts/templates/olap.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bd_lab3/posts/templates/result.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bd_lab3/posts/templates/students.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bd_lab3/posts/tests.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bd_lab3/posts/urls.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bd_lab3/posts/views.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/individual/sql/complex_queries.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/individual/templates/individual_analytics.html" beforeDir="false" afterPath="$PROJECT_DIR$/individual/templates/individual_analytics.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/individual/templates/individual_home.html" beforeDir="false" afterPath="$PROJECT_DIR$/individual/templates/individual_home.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/individual/templates/individual_queries.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/individual/templates/individual_table.html" beforeDir="false" afterPath="$PROJECT_DIR$/individual/templates/individual_table.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/individual/templates/individual_views.html" beforeDir="false" afterPath="$PROJECT_DIR$/individual/templates/individual_views.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/individual/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/individual/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/individual/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/individual/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/posts/templates/home.html" beforeDir="false" afterPath="$PROJECT_DIR$/posts/templates/home.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
-  </component>
-  <component name="FileTemplateManagerImpl">
-    <option name="RECENT_TEMPLATES">
-      <list>
-        <option value="Python Script" />
-        <option value="HTML File" />
-      </list>
-    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -37,22 +54,21 @@
     "accountId": "a6ba5aa1-8c1b-4f21-be56-a02dc685d100"
   }
 }]]></component>
-  <component name="ProjectColorInfo">{
-  &quot;associatedIndex&quot;: 7
-}</component>
-  <component name="ProjectId" id="3BwJT26srUnWNl9ZQR1Y8MfWwuP" />
+  <component name="ProjectColorInfo"><![CDATA[{
+  "customColor": "",
+  "associatedIndex": 7
+}]]></component>
+  <component name="ProjectId" id="3C4fhwPsjXtsPIv1gc3iJmEzHa3" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
-    "DefaultHtmlFileTemplate": "HTML File",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "git-widget-placeholder": "master",
-    "settings.editor.selected.configurable": "com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable"
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "master"
   }
 }]]></component>
   <component name="SharedIndexes">
@@ -64,25 +80,12 @@
   </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="0519fc05-8c71-42a5-9160-33971a16f042" name="Changes" comment="" />
-      <created>1775394202393</created>
+      <changelist id="c5d67162-ec27-4dc1-9717-8db68cde7440" name="Changes" comment="" />
+      <created>1775649890977</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1775394202393</updated>
+      <updated>1775649890977</updated>
     </task>
-    <task id="LOCAL-00001" summary="общее задание + исправленное csv и фронтенд">
-      <option name="closed" value="true" />
-      <created>1775564948959</created>
-      <option name="number" value="00001" />
-      <option name="presentableId" value="LOCAL-00001" />
-      <option name="project" value="LOCAL" />
-      <updated>1775564948959</updated>
-    </task>
-    <option name="localTasksCounter" value="2" />
     <servers />
-  </component>
-  <component name="VcsManagerConfiguration">
-    <MESSAGE value="общее задание + исправленное csv и фронтенд" />
-    <option name="LAST_COMMIT_MESSAGE" value="общее задание + исправленное csv и фронтенд" />
   </component>
 </project>

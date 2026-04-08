@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>SQL-представления</title>
+    <title>Представления базы</title>
     <style>
         body { margin: 0; font-family: Arial, sans-serif; background: #f4f6fb; color: #1f2937; }
         .topbar { background: #334155; color: white; padding: 18px 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
@@ -27,20 +27,19 @@
 </head>
 <body>
     <div class="topbar">
-        <h1>SQL-представления</h1>
+        <h1>Представления базы</h1>
         <div class="nav">
             <a href="/">Главная</a>
             <a href="/individual/">Индивидуальное задание</a>
             <a href="/individual/views/" class="active">Представления</a>
             <a href="/individual/analytics/">OLAP</a>
-            <a href="/individual/queries/">Сложные запросы</a>
         </div>
     </div>
 
     <div class="container">
         <div class="intro">
-            <h2>Разные представления для второй БД</h2>
-            <p>Страница объединяет одно представление из исходного дампа <b>clients</b> и два дополнительных представления, которые создаются в проекте через <code>CREATE OR REPLACE VIEW</code>.</p>
+            <h2>Представления для второй БД</h2>
+            <p>На этой странице отображаются одно готовое представление из исходного дампа и два дополнительных представления, создаваемых приложением. После создания они читаются уже не через raw SQL, а через отдельные unmanaged ORM-модели Django.</p>
             {% if error_message %}<div class="error" style="margin-top:18px;">{{ error_message }}</div>{% endif %}
         </div>
 
